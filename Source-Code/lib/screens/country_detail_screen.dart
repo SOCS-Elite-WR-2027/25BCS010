@@ -1,6 +1,8 @@
 ﻿import 'package:flutter/material.dart';
 import '../data/countries_data.dart';
+import '../data/trips_data.dart';
 import '../services/progress_store.dart';
+import 'trip_detail_screen.dart';
 import '../widgets/stat_pill.dart';
 
 class CountryDetailScreen extends StatelessWidget {
@@ -10,8 +12,23 @@ class CountryDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final country = kCountries.firstWhere((c) => c.id == countryId);
+    final index = kCountries.indexWhere((c) => c.id == countryId);
+    if (index < 0) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Country not found')),
+        body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+          const Text('🗺️', style: TextStyle(fontSize: 56)),
+          const SizedBox(height: 12),
+          const Text('We could not find that country.'),
+          const SizedBox(height: 12),
+          ElevatedButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Go Back')),
+        ])),
+      );
+    }
+    final country = kCountries[index];
     final visited = store.isVisited(country.id);
+    final latLabel = '${country.latitude.abs().toStringAsFixed(1)}° ${country.latitude >= 0 ? 'N' : 'S'}';
+    final lonLabel = '${country.longitude.abs().toStringAsFixed(1)}° ${country.longitude >= 0 ? 'E' : 'W'}';
     return Scaffold(
       appBar: AppBar(title: Text('${country.flagEmoji} ${country.name}')),
       floatingActionButton: FloatingActionButton.extended(
@@ -44,6 +61,7 @@ class CountryDetailScreen extends StatelessWidget {
             StatPill(label: 'Capital', value: country.capital, icon: Icons.location_city),
             StatPill(label: 'Language', value: country.language, icon: Icons.translate),
             StatPill(label: 'Currency', value: country.currency, icon: Icons.payments),
+            StatPill(label: 'Location', value: '$latLabel, $lonLabel', icon: Icons.explore),
           ]),
           const SizedBox(height: 16),
           Text('Fun Facts', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
@@ -61,7 +79,17 @@ class CountryDetailScreen extends StatelessWidget {
           Text('Culture Highlights', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
           ...country.cultureHighlights.map((c) => Card(child: ListTile(leading: const Text('🎉', style: TextStyle(fontSize: 24)), title: Text(c)))),
-          const SizedBox(height: 80),
+          const SizedBox(height: 12),
+          ...kTrips.where((t) => t.stops.any((s) => s.countryId == country.id)).map((t) => Card(
+            child: ListTile(
+              leading: Text(t.emoji, style: const TextStyle(fontSize: 28)),
+              title: Text('Virtual trip: ${t.title}', style: const TextStyle(fontWeight: FontWeight.w800)),
+              subtitle: Text('See this country on an adventure!'),
+              trailing: const Icon(Icons.flight_takeoff),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => TripDetailScreen(tripId: t.id, store: store))),
+            ),
+          )),
+          const SizedBox(height: 90),
         ],
       ),
     );

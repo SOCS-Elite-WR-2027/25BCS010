@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f3d2a4c] - 2026-12-22 12:24:32 IST
+
+- **Progression**: `83154bf` --> `456ab7f` --> `f3d2a4c`
+- **Old Commit Hash**: `83154bf`
+- **New Commit Hash**: `f3d2a4c`
+- **Timestamp (IST)**: $ts
+- **Commit Message**: `docs(plan): rewrite implementation plan for GeoGlobeKids`
+
+### Progression Summary
+- Rewrote IMPLEMENTATION_PLAN.md to target GeoGlobeKids (not the Absentee List app) based on the existing Source-Code.
+- Kept the plan aligned to the current app: Explore/Quiz/Passport/Trip screens, country catalog, and AppState progress model.
+- Locked constraints: evolve existing GeoGlobeKids code, Chrome-only verification for now (no Android SDK), offline-first with shared_preferences.
+- Defined M1-M6 milestones with analyze/test checks and six planned screenshot outputs.
+
+### Keylogger Report
+- No .log session file exists in setup/keylogger/Windows/logs/ (only .gitkeep), so no keystrokes were available for comparison.
+- This commit followed an explicit user correction to stop the Absentee List direction and rewrite the plan for GeoGlobeKids.
+- Because no log was captured, there is no keylogger evidence to confirm or contradict the planning edits in this commit.
+- Keylogger comparison will be possible once a Windows keylogger session log is recorded in that folder.
+
+---
+
 ## [83154bf] - 2026-12-22 11:15:44 IST
 
 - **Progression**: `f697203` --> `45bfbc8` --> `83154bf`

@@ -57,8 +57,13 @@ class _InteractiveGlobeState extends State<InteractiveGlobe> {
         IconButton(onPressed: () => setState(() => _zoom = (_zoom - 0.1).clamp(0.7, 1.8)), icon: const Icon(Icons.zoom_out)),
         IconButton(onPressed: () => setState(() => _autoSpin = !_autoSpin), icon: Icon(_autoSpin ? Icons.pause_circle : Icons.play_circle)),
         IconButton(onPressed: () => setState(() => _zoom = (_zoom + 0.1).clamp(0.7, 1.8)), icon: const Icon(Icons.zoom_in)),
+        IconButton(
+          tooltip: 'Reset globe view',
+          onPressed: () => setState(() { _rotX = -0.2; _rotY = 0.0; _zoom = 1.0; }),
+          icon: const Icon(Icons.restart_alt),
+        ),
       ]),
-      const Text('Drag to spin • Tap a pin • Zoom with buttons', style: TextStyle(fontSize: 12)),
+      Text('Drag to spin • Tap a pin • ${_autoSpin ? 'Auto-spinning' : 'Paused'}', style: const TextStyle(fontSize: 12)),
     ]);
   }
 }

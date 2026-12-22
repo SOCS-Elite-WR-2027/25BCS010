@@ -1,6 +1,28 @@
-# Changelog
+﻿# Changelog
 
 All notable commit-by-commit progressions for this project are documented in this file (most recent first).
+
+---
+
+## [83154bf] - 2026-12-22 11:15:44 IST
+
+- **Progression**: `f697203` --> `45bfbc8` --> `83154bf`
+- **Old Commit Hash**: `f697203`
+- **New Commit Hash**: `83154bf`
+- **Timestamp (IST)**: $ts
+- **Commit Message**: `docs(plan): add absentee list implementation plan`
+
+### Progression Summary
+- Added IMPLEMENTATION_PLAN.md defining the Flutter Absentee List app goal, screens, and offline-first data model.
+- Locked key constraints: class year is FE/SE/TE/BE (editable, not calendar year) and periods are hours 1-8 plus a Full-day option.
+- Planned Chrome-only development/verification for now (no Android SDK on this machine), with APK/AAB build deferred.
+- Set milestones M1-M6 with per-milestone analyze/test checks and six planned screenshot outputs.
+
+### Keylogger Report
+- No .log session file exists in setup/keylogger/Windows/logs/ (only .gitkeep), so no keystrokes were available for comparison.
+- This commit was created by the agent from an explicit user confirmation ("yes"), not from typed editor activity captured by a keylogger.
+- Because no log was captured, there is no keylogger evidence to confirm or contradict the planning work in this commit.
+- Keylogger comparison will be possible once a Windows keylogger session log is recorded in that folder.
 
 ---
 

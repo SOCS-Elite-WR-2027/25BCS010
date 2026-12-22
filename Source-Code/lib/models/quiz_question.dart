@@ -1,4 +1,4 @@
-﻿enum QuizType { flag, capital, animal, fact }
+﻿enum QuizType { flag, capital, language, fact }
 
 class QuizQuestion {
   final String id;

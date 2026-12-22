@@ -23,11 +23,15 @@ class _GlobeScreenState extends State<GlobeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final continents = ['All', ...{for (final c in kCountries) c.continent}];
+    final continents = ['All', ...kContinents];
     final filtered = kCountries.where((c) {
-      final matchContinent = _continent == 'All' || c.continent == _continent;
+      final matchContinent = matchesContinent(c, _continent);
       final q = _query.trim().toLowerCase();
-      final matchQuery = q.isEmpty || c.name.toLowerCase().contains(q) || c.capital.toLowerCase().contains(q);
+      final matchQuery = q.isEmpty ||
+          c.name.toLowerCase().contains(q) ||
+          c.capital.toLowerCase().contains(q) ||
+          c.language.toLowerCase().contains(q) ||
+          c.funFact.toLowerCase().contains(q);
       return matchContinent && matchQuery;
     }).toList();
     final selected = _selectedId == null ? null : kCountries.where((c) => c.id == _selectedId).cast<Country?>().firstWhere((e) => true, orElse: () => null);
@@ -72,7 +76,7 @@ class _GlobeScreenState extends State<GlobeScreen> {
           Card(child: ListTile(
             leading: Text(selected.flagEmoji, style: const TextStyle(fontSize: 30)),
             title: Text(selected.name, style: const TextStyle(fontWeight: FontWeight.w800)),
-            subtitle: Text('${selected.continent} • Tap to open details'),
+            subtitle: Text('${selected.capital} • ${selected.language} • Tap to open details'),
             trailing: const Icon(Icons.arrow_forward),
             onTap: () => _open(selected),
           )),

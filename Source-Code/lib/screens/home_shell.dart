@@ -3,6 +3,7 @@ import '../data/countries_data.dart';
 import '../services/progress_store.dart';
 import 'country_detail_screen.dart';
 import 'globe_screen.dart';
+import 'leaderboard_screen.dart';
 import 'passport_screen.dart';
 import 'quiz_hub_screen.dart';
 import 'trips_screen.dart';
@@ -24,9 +25,10 @@ class _HomeShellState extends State<HomeShell> {
       GlobeScreen(store: widget.store),
       QuizHubScreen(store: widget.store),
       TripsScreen(store: widget.store),
+      LeaderboardScreen(store: widget.store),
       PassportScreen(store: widget.store),
     ];
-    final titles = ['GeoGlobeKids', 'Geography Quizzes', 'Virtual Trips', 'My Passport'];
+    final titles = ['GeoGlobeKids', 'Geography Quizzes', 'Virtual Trips', 'Kids Leaderboard', 'My Passport'];
     return Scaffold(
       appBar: AppBar(
         title: Text(titles[_index]),
@@ -39,7 +41,7 @@ class _HomeShellState extends State<HomeShell> {
                 final c = await showSearch(context: context, delegate: _CountrySearchDelegate());
                 if (c != null && mounted) {
                   await widget.store.visitCountry(c.id, stampTitle: c.name, emoji: c.flagEmoji, continent: c.continent);
-                  if (mounted) Navigator.of(context).push(MaterialPageRoute(builder: (_) => CountryDetailScreen(countryId: c.id, store: widget.store)));
+                  if (context.mounted) Navigator.of(context).push(MaterialPageRoute(builder: (_) => CountryDetailScreen(countryId: c.id, store: widget.store)));
                 }
               },
             ),
@@ -53,6 +55,7 @@ class _HomeShellState extends State<HomeShell> {
           NavigationDestination(icon: Icon(Icons.public), label: 'Globe'),
           NavigationDestination(icon: Icon(Icons.quiz_outlined), selectedIcon: Icon(Icons.quiz), label: 'Quizzes'),
           NavigationDestination(icon: Icon(Icons.flight_takeoff_outlined), selectedIcon: Icon(Icons.flight_takeoff), label: 'Trips'),
+          NavigationDestination(icon: Icon(Icons.leaderboard_outlined), selectedIcon: Icon(Icons.leaderboard), label: 'Leaders'),
           NavigationDestination(icon: Icon(Icons.badge_outlined), selectedIcon: Icon(Icons.badge), label: 'Passport'),
         ],
       ),

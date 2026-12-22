@@ -56,7 +56,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
               ActionChip(label: const Text('Open Country'), avatar: const Icon(Icons.public, size: 18), onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CountryDetailScreen(countryId: country.id, store: widget.store)))),
               ActionChip(label: Text(widget.store.isVisited(country.id) ? 'Stamp Collected' : 'Collect Stamp'), avatar: const Icon(Icons.approval, size: 18), onPressed: () async {
                 await widget.store.visitCountry(country.id, stampTitle: country.name, emoji: country.flagEmoji, continent: country.continent);
-                if (mounted) {
+                if (mounted && context.mounted) {
                   setState(() {});
                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Stamp collected for ${country.name}!')));
                 }
@@ -79,7 +79,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                 await widget.store.visitCountry(c.id, stampTitle: c.name, emoji: c.flagEmoji, continent: c.continent);
               }
               await widget.store.completeTrip(trip.id, title: trip.title, emoji: trip.emoji, region: trip.region);
-              if (!mounted) return;
+              if (!mounted || !context.mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Trip complete! ${trip.emoji} ${trip.title} stamp earned.')));
               setState(() {});
             }, child: Text(_step < trip.stops.length - 1 ? 'Next Stop' : (done ? 'Trip Completed' : 'Finish Trip')))),

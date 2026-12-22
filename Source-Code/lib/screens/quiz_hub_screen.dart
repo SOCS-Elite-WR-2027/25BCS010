@@ -20,7 +20,7 @@ class QuizHubScreen extends StatelessWidget {
         const SizedBox(height: 16),
         _quizCard(context, title: 'Flag Quiz', subtitle: 'Match flags to countries', emoji: '🏳️', color: const Color(0xFF0284C7), type: QuizType.flag),
         _quizCard(context, title: 'Capital & Map Quiz', subtitle: 'Find the right capital city', emoji: '🏙️', color: const Color(0xFFF59E0B), type: QuizType.capital),
-        _quizCard(context, title: 'Animal Quiz', subtitle: 'Match famous animals to countries', emoji: '🦁', color: const Color(0xFF10B981), type: QuizType.animal),
+        _quizCard(context, title: 'Language Quiz', subtitle: 'Match languages to countries', emoji: '🗣️', color: const Color(0xFF10B981), type: QuizType.language),
         _quizCard(context, title: 'Fun Facts Quiz', subtitle: 'Guess the country from a fun fact', emoji: '💡', color: const Color(0xFFFB7185), type: QuizType.fact),
       ],
     );

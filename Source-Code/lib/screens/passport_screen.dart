@@ -15,6 +15,12 @@ class PassportScreen extends StatelessWidget {
     final visited = p.visitedCountryIds.length;
     final total = kCountries.length;
     final stamps = p.stamps;
+    final grouped = <String, List<dynamic>>{};
+    for (final s in stamps) {
+      grouped.putIfAbsent(s.continent, () => []).add(s);
+    }
+    final continents = grouped.keys.toList()..sort();
+
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -58,24 +64,31 @@ class PassportScreen extends StatelessWidget {
         ]),
         const SizedBox(height: 8),
         if (stamps.isEmpty)
-          const Card(child: Padding(padding: EdgeInsets.all(24), child: Center(child: Text('No stamps yet. Explore a country or finish a trip! 🧭'))))
-        else
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: stamps.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: 0.82),
-            itemBuilder: (context, i) {
-              final s = stamps[i];
-              return StampBadge(stamp: s, onTap: () {
-                if (s.kind == 'country') {
-                  final id = s.id.replaceFirst('country_', '');
-                  final exists = kCountries.any((c) => c.id == id);
-                  if (exists) Navigator.of(context).push(MaterialPageRoute(builder: (_) => CountryDetailScreen(countryId: id, store: store)));
-                }
-              });
-            },
-          ),
+          const Card(child: Padding(padding: EdgeInsets.all(24), child: Center(child: Text('No stamps yet. Explore a country or finish a trip! 🧭', textAlign: TextAlign.center))))
+        else ...[
+          for (final continent in continents) ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(continent, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+            ),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: grouped[continent]!.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: 0.82),
+              itemBuilder: (context, i) {
+                final s = grouped[continent]![i];
+                return StampBadge(stamp: s, onTap: () {
+                  if (s.kind == 'country') {
+                    final id = s.id.replaceFirst('country_', '');
+                    final exists = kCountries.any((c) => c.id == id);
+                    if (exists) Navigator.of(context).push(MaterialPageRoute(builder: (_) => CountryDetailScreen(countryId: id, store: store)));
+                  }
+                });
+              },
+            ),
+          ],
+        ],
       ],
     );
   }

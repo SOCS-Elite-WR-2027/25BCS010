@@ -1,6 +1,26 @@
-﻿# Changelog
+# Changelog
 
 All notable commit-by-commit progressions for this project are documented in this file (most recent first).
+
+---
+
+## [6b7af60] - 2026-12-22 12:51:41 IST
+
+- **Progression**: `f697203` --> `45bfbc8` --> `6b7af60`
+- **Old Commit Hash**: `f697203`
+- **New Commit Hash**: `6b7af60`
+- **Timestamp (IST)**: `2026-12-22 12:51:41 IST`
+- **Commit Message**: `feat(app): scaffold GeoGlobeKids structure`
+
+### Progression Summary
+Restructured Source-Code/ to match the approved plan: added app/theme/models/data/services/widgets/screens skeleton and basic tests for the GeoGlobeKids Flutter app.
+Replaced the earlier premature screen/state files with plan-named modules (home_shell/globe, quiz hub/play, trips, passport, progress store) and updated pubspec/README.
+Flutter SDK was not installed on this machine, so flutter create/analyze/test/run were not executed and screenshot capture was not possible (screenshot not captured).
+
+### Keylogger Report
+No .log file was present in setup/keylogger/Windows/logs/ (only .gitkeep), so no session keystrokes could be compared for this commit.
+Windows keylogger check previously reported BUILT no, RUNNING no, LOGGING no (klog.exe missing; source-only build needs "Desktop development with C++").
+No keylogger evidence was fabricated; this report reflects the available logs only.
 
 ---
 
@@ -111,3 +131,4 @@ The prior log, 2026-12-21__22-29-41.log (998 bytes), shows configuring the 25BCS
 Those recorded actions directly match staging the files and invoking this commit workflow on the root repository.
 
 ---
+

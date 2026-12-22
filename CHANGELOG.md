@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0d58196] - 2026-12-22 12:36:26 IST
+
+- **Progression**: `f3d2a4c` --> `cd91402` --> `0d58196`
+- **Old Commit Hash**: `f3d2a4c`
+- **New Commit Hash**: `0d58196`
+- **Timestamp (IST)**: $ts
+- **Commit Message**: `feat(geoglobekids): add M1 app entry, Material 3 theme and smoke test`
+
+### Progression Summary
+- Added Source-Code/lib/main.dart defining the GeoGlobeKids app entry (GeoGlobeKidsApp via pp.dart) and Source-Code/test/widget_test.dart smoke test.
+- Note: the main.dart staged for this commit was overwritten concurrently by an external session before staging; its committed form is a 7-line entry importing pp.dart, not the theme-bearing version initially drafted.
+- Material 3 light/dark theme wiring now lives in the concurrently authored Source-Code/lib/app.dart + 	heme/app_theme.dart (uncommitted at this checkpoint), so verify before building on this commit.
+- Screenshot not captured and flutter analyze/test not run (flutter is missing on PATH); verification remains pending.
+
+### Keylogger Report
+- No .log session file exists in setup/keylogger/Windows/logs/ (only .gitkeep), so no keystrokes were available for comparison.
+- The commit was created after explicit user confirmation ("yes") of the M1 checkpoint; no typed editor evidence exists in the keylogger folder.
+- Because no log was captured, there is no keylogger evidence to confirm or contradict this commit's contents, including the concurrent overwrite of main.dart.
+- Keylogger comparison will be possible once a Windows keylogger session log is recorded in that folder.
+
+---
+
 ## [f3d2a4c] - 2026-12-22 12:24:32 IST
 
 - **Progression**: `83154bf` --> `456ab7f` --> `f3d2a4c`

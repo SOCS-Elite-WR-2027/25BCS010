@@ -16,7 +16,7 @@ class QuizHubScreen extends StatelessWidget {
       children: [
         Text('Choose a Quiz', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: 6),
-        Text('Test your world knowledge and earn stars! ⭐ Total stars: ${store.progress.totalStars}'),
+        Text('Earn stars and country stamps! ⭐ Total stars: ${store.progress.totalStars}'),
         const SizedBox(height: 16),
         _quizCard(context, title: 'Flag Quiz', subtitle: 'Match flags to countries', emoji: '🏳️', color: const Color(0xFF0284C7), type: QuizType.flag),
         _quizCard(context, title: 'Capital & Map Quiz', subtitle: 'Find the right capital city', emoji: '🏙️', color: const Color(0xFFF59E0B), type: QuizType.capital),

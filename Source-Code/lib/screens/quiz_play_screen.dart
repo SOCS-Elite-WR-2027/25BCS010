@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import '../data/countries_data.dart';
 import '../models/quiz_question.dart';
 import '../services/progress_store.dart';
 
@@ -31,10 +32,23 @@ class _QuizPlayScreenState extends State<QuizPlayScreen> {
       if (correct) {
         _score++;
         _streak++;
+        _awardCountryStamp(q);
       } else {
         _streak = 0;
       }
     });
+  }
+
+  Future<void> _awardCountryStamp(QuizQuestion question) async {
+    final index = kCountries.indexWhere((c) => c.id == question.countryId);
+    if (index < 0) return;
+    final country = kCountries[index];
+    await widget.store.visitCountry(
+      country.id,
+      stampTitle: country.name,
+      emoji: country.flagEmoji,
+      continent: country.continent,
+    );
   }
 
   Future<void> _next() async {

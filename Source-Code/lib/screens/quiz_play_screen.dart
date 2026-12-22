@@ -16,6 +16,7 @@ class QuizPlayScreen extends StatefulWidget {
 class _QuizPlayScreenState extends State<QuizPlayScreen> {
   int _index = 0;
   int _score = 0;
+  int _streak = 0;
   int? _selected;
   bool _answered = false;
 
@@ -24,7 +25,16 @@ class _QuizPlayScreenState extends State<QuizPlayScreen> {
   void _choose(int i) {
     if (_answered) return;
     final correct = i == q.correctIndex;
-    setState(() { _selected = i; _answered = true; if (correct) _score++; });
+    setState(() {
+      _selected = i;
+      _answered = true;
+      if (correct) {
+        _score++;
+        _streak++;
+      } else {
+        _streak = 0;
+      }
+    });
   }
 
   Future<void> _next() async {
@@ -33,9 +43,10 @@ class _QuizPlayScreenState extends State<QuizPlayScreen> {
     } else {
       await widget.store.recordQuizResult(quizKey: widget.quizKey, score: _score, total: widget.questions.length);
       if (!mounted) return;
+      final best = widget.store.progress.bestQuizScores[widget.quizKey] ?? _score;
       showDialog(context: context, builder: (_) => AlertDialog(
         title: const Text('Quiz Complete! 🎉'),
-        content: Text('You earned $_score / ${widget.questions.length} stars!\n\n${_score >= (widget.questions.length * 0.7).ceil() ? "Amazing explorer!" : "Great try! Play again to earn more stars."}'),
+        content: Text('You earned $_score / ${widget.questions.length} stars!\nBest for this mode: $best\n\n${_score >= (widget.questions.length * 0.7).ceil() ? "Amazing explorer!" : "Great try! Play again to earn more stars."}'),
         actions: [TextButton(onPressed: () { Navigator.of(context).pop(); Navigator.of(context).pop(); }, child: const Text('Back to Quizzes'))],
       ));
     }
@@ -51,7 +62,7 @@ class _QuizPlayScreenState extends State<QuizPlayScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           LinearProgressIndicator(value: (_index + 1) / widget.questions.length, minHeight: 10, borderRadius: BorderRadius.circular(8)),
           const SizedBox(height: 12),
-          Text('Question ${_index + 1} of ${widget.questions.length}  •  ⭐ $_score', style: const TextStyle(fontWeight: FontWeight.w700)),
+          Text('Question ${_index + 1} of ${widget.questions.length}  •  ⭐ $_score  •  🔥 Streak $_streak', style: const TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 16),
           Card(child: Padding(padding: const EdgeInsets.all(20), child: Column(children: [
             Text(q.displayBadge, style: const TextStyle(fontSize: 56)),

@@ -1,35 +1,40 @@
 ﻿import 'package:flutter/material.dart';
+import 'landmark.dart';
 
 class Country {
   final String id;
   final String name;
+  final String flagEmoji;
   final String continent;
-  final String flag;
   final String capital;
   final String language;
+  final String currency;
+  final double latitude;
+  final double longitude;
+  final int colorHex;
   final String greeting;
-  final String landmark;
-  final String animal;
-  final String food;
-  final String funFact;
-  final Color color;
-  final double lat; // -1..1 vertical position on globe map
-  final double lng; // 0..1 horizontal position on globe map
+  final List<Landmark> landmarks;
+  final List<String> animals;
+  final List<String> cultureHighlights;
+  final List<String> funFacts;
 
   const Country({
     required this.id,
     required this.name,
+    required this.flagEmoji,
     required this.continent,
-    required this.flag,
     required this.capital,
     required this.language,
+    required this.currency,
+    required this.latitude,
+    required this.longitude,
+    required this.colorHex,
     required this.greeting,
-    required this.landmark,
-    required this.animal,
-    required this.food,
-    required this.funFact,
-    required this.color,
-    required this.lat,
-    required this.lng,
+    required this.landmarks,
+    required this.animals,
+    required this.cultureHighlights,
+    required this.funFacts,
   });
+
+  Color get color => Color(colorHex);
 }

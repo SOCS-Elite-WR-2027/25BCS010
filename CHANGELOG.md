@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5ae51fc] - 2026-12-22 21:21:23 IST
+
+- **Progression**: `b3ec477` --> `843c853` --> `5ae51fc`
+- **Old Commit Hash**: `b3ec477`
+- **New Commit Hash**: `5ae51fc`
+- **Timestamp (IST)**: `2026-12-22 21:21:23 IST`
+- **Commit Message**: `feat(country): add coordinates and trip links to detail screen`
+
+### Progression Summary
+Added a graceful fallback on CountryDetailScreen for unknown country IDs instead of throwing a lookup error.
+Added a latitude/longitude location stat pill and links to any virtual trips that include the country.
+Flutter SDK is not installed yet on this machine (installation in progress), so analyze/test/run were not executed and screenshot capture was not possible (screenshot not captured).
+
+### Keylogger Report
+No .log file was present in setup/keylogger/Windows/logs/ (only .gitkeep), so no session keystrokes could be compared for this commit.
+Windows keylogger check previously reported BUILT no, RUNNING no, LOGGING no (klog.exe missing; source-only build needs "Desktop development with C++").
+No keylogger evidence was fabricated; this report reflects the available logs only.
+
+---
+
 ## [b3ec477] - 2026-12-22 20:58:01 IST
 
 - **Progression**: `95b5d8f` --> `0dbe3c8` --> `b3ec477`
@@ -251,6 +271,7 @@ The prior log, 2026-12-21__22-29-41.log (998 bytes), shows configuring the 25BCS
 Those recorded actions directly match staging the files and invoking this commit workflow on the root repository.
 
 ---
+
 
 
 

@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7c22b65] - 2026-12-22 22:38:11 IST
+
+- **Progression**: `5ae51fc` --> `274b62b` --> `7c22b65`
+- **Old Commit Hash**: `5ae51fc`
+- **New Commit Hash**: `7c22b65`
+- **Timestamp (IST)**: `2026-12-22 22:38:11 IST`
+- **Commit Message**: `feat(data): use 20-country dataset for globe, quiz, and leaderboard`
+
+### Progression Summary
+Replaced the dataset with the exact 7 continents, 20 countries (capital, language, Tanglish fun fact), and 10 kids leaderboard names; globe taps now show those country details.
+Rebuilt Flag/Capital/Language/Fun Facts quizzes and virtual trips from the 20 countries, and added a Kids Leaderboard tab combining the 10 kids test scores with the player's live stars.
+Installed Flutter 3.50.4: pub get succeeded, flutter test passed 5/5, flutter analyze had 0 errors/warnings (23 info-level material.dart deprecations); real Chrome screenshots at localhost:8080 saved as assets/screenshots/01-globe-home.png, 02-country-detail.png, 03-quiz-hub.png, 04-leaderboard.png, 05-passport.png.
+
+### Keylogger Report
+No .log file was present in setup/keylogger/Windows/logs/ (only .gitkeep), so no session keystrokes could be compared for this commit.
+Windows keylogger check previously reported BUILT no, RUNNING no, LOGGING no (klog.exe missing; source-only build needs "Desktop development with C++").
+No keylogger evidence was fabricated; this report reflects the available logs only.
+
+---
+
 ## [5ae51fc] - 2026-12-22 21:21:23 IST
 
 - **Progression**: `b3ec477` --> `843c853` --> `5ae51fc`
@@ -271,6 +291,7 @@ The prior log, 2026-12-21__22-29-41.log (998 bytes), shows configuring the 25BCS
 Those recorded actions directly match staging the files and invoking this commit workflow on the root repository.
 
 ---
+
 
 
 

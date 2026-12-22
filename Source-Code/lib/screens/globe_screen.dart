@@ -5,6 +5,7 @@ import '../services/progress_store.dart';
 import '../widgets/continent_chip_bar.dart';
 import '../widgets/country_card.dart';
 import '../widgets/interactive_globe.dart';
+import '../widgets/stat_pill.dart';
 import 'country_detail_screen.dart';
 
 class GlobeScreen extends StatefulWidget {
@@ -30,13 +31,20 @@ class _GlobeScreenState extends State<GlobeScreen> {
       return matchContinent && matchQuery;
     }).toList();
     final selected = _selectedId == null ? null : kCountries.where((c) => c.id == _selectedId).cast<Country?>().firstWhere((e) => true, orElse: () => null);
+    final visited = widget.store.progress.visitedCountryIds.length;
 
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text('Explore the World', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
+        Text('Explore the World 🌍', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: 6),
         const Text('Spin the globe, tap a pin, and discover amazing places!'),
+        const SizedBox(height: 12),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          StatPill(label: 'Visited', value: '$visited/${kCountries.length}', icon: Icons.public),
+          StatPill(label: 'Stamps', value: '${widget.store.progress.stamps.length}', icon: Icons.approval),
+          StatPill(label: 'Rank', value: widget.store.rank, icon: Icons.emoji_events),
+        ]),
         const SizedBox(height: 12),
         TextField(
           decoration: InputDecoration(

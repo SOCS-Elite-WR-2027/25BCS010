@@ -2,6 +2,7 @@
 import 'screens/home_shell.dart';
 import 'services/progress_store.dart';
 import 'theme/app_theme.dart';
+import 'widgets/app_logo.dart';
 
 class GeoGlobeKidsApp extends StatefulWidget {
   const GeoGlobeKidsApp({super.key});
@@ -37,7 +38,11 @@ class _GeoGlobeKidsAppState extends State<GeoGlobeKidsApp> {
           darkTheme: AppTheme.dark(),
           themeMode: _store.progress.themeMode,
           home: !_ready
-              ? const Scaffold(body: Center(child: CircularProgressIndicator()))
+              ? const Scaffold(body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  AppLogo(size: 96),
+                  SizedBox(height: 20),
+                  CircularProgressIndicator(),
+                ])))
               : HomeShell(store: _store),
         );
       },

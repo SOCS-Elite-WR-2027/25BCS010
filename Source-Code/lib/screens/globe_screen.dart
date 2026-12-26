@@ -7,6 +7,7 @@ import '../widgets/country_card.dart';
 import '../widgets/interactive_globe.dart';
 import '../widgets/stat_pill.dart';
 import 'country_detail_screen.dart';
+import '../widgets/app_logo.dart';
 
 class GlobeScreen extends StatefulWidget {
   final ProgressStore store;
@@ -40,7 +41,11 @@ class _GlobeScreenState extends State<GlobeScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text('Explore the World 🌍', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
+        Row(children: [
+          const AppLogo(size: 44),
+          const SizedBox(width: 12),
+          Expanded(child: Text('Explore the World 🌍', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900))),
+        ]),
         const SizedBox(height: 6),
         const Text('Spin the globe, tap a pin, and discover amazing places!'),
         const SizedBox(height: 12),

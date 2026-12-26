@@ -7,6 +7,7 @@ import 'leaderboard_screen.dart';
 import 'passport_screen.dart';
 import 'quiz_hub_screen.dart';
 import 'trips_screen.dart';
+import '../widgets/app_logo.dart';
 
 class HomeShell extends StatefulWidget {
   final ProgressStore store;
@@ -31,6 +32,7 @@ class _HomeShellState extends State<HomeShell> {
     final titles = ['GeoGlobeKids', 'Geography Quizzes', 'Virtual Trips', 'Kids Leaderboard', 'My Passport'];
     return Scaffold(
       appBar: AppBar(
+        leading: const Padding(padding: EdgeInsets.all(8), child: AppLogo(size: 36)),
         title: Text(titles[_index]),
         actions: [
           if (_index == 0)

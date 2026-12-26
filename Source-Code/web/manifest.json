@@ -1,0 +1,17 @@
+{
+  "name": "GeoGlobeKids",
+  "short_name": "GeoGlobeKids",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F0F9FF",
+  "theme_color": "#0284C7",
+  "description": "GeoGlobeKids - An interactive 3D geography learning app for children.",
+  "icons": [
+    {
+      "src": "globe.jpg",
+      "sizes": "1200x1200",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
